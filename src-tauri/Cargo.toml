@@ -1,0 +1,43 @@
+[package]
+name = "roboductor"
+version = "0.1.0"
+description = "A Tauri App"
+authors = ["you"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "roboductor_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1.52.3", features = ["full"] }
+tokio-tungstenite = { version = "0.29.0", features = ["rustls", "rustls-tls-webpki-roots"] }
+futures-util = "0.3.32"
+obws = "0.15.0"
+dotenvy = "0.15.7"
+anyhow = "1.0.102"
+reqwest = { version = "0.13.3", features = ["form", "json", "query"] }
+sqlx = { version = "0.8.6", features = ["runtime-tokio", "sqlite"] }
+google-sheets4 = { version = "7.0.0", features = ["yup-oauth2", "yup-oauth2-service-account"] }
+chrono = "0.4.44"
+regex = "1.12.3"
+hyper = { version = "1.9.0", features = ["full"] }
+hyper-rustls = { version = "0.27.9", features = ["http2"] }
+yup-oauth2 = { version = "12.1.2", features = ["hyper-tls"] }
+rustls = "0.23.40"
+deunicode = "1.6.2"
+keyring-core = "1.0.0"
+rand = "0.10.1"
+
